@@ -34,7 +34,7 @@ rep('''<a class="eot-cover" href="echoes-of-time-2.html">
     <img src="img/eot2/cover.jpg" alt="Echoes of Time II catalogue cover" width="900" height="1275" decoding="async">
     <span class="eot-cap"><span>Echoes of Time II · 21 November 2026</span><b>See the lots</b></span>
   </a>''', '''<a class="eot3" href="#register">
-    <img src="img/eot3/medallion.webp" alt="Echoes of Time III emblem" width="960" height="960" decoding="async">
+    <img src="img/eot3/medallion-plate.webp" alt="Echoes of Time III emblem" width="960" height="960" decoding="async">
     <span class="eot3-cap"><span>Echoes of Time III · March 2027</span><b>Register early</b></span>
   </a>''')
 rep('.eot-cover img{display:block;width:100%;height:auto}',
