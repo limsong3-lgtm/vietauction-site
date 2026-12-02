@@ -355,13 +355,17 @@ form.rf{border-radius:0;padding:28px;border-color:var(--line)}
 .eot-cover:hover{transform:translateY(-3px);box-shadow:0 24px 50px rgba(20,30,60,.3)}
 .eot-cover img{display:block;width:100%;height:auto}
 .eot3{display:flex;flex-direction:column;align-items:center;gap:22px;justify-self:center;width:100%;max-width:460px;text-decoration:none;color:var(--fg)}
-.eot3 img{display:block;width:100%;height:auto;border-radius:50%;filter:drop-shadow(0 18px 30px rgba(20,30,60,.22));transition:transform .4s}
-.eot3:hover img{transform:translateY(-3px) rotate(-3deg)}
+.eot3-med{position:relative;display:block;width:100%;aspect-ratio:1;border-radius:50%;box-shadow:0 18px 40px rgba(20,30,60,.2);transition:transform .4s}
+.eot3:hover .eot3-med{transform:translateY(-3px)}
+.eot3-med img{position:absolute;inset:0;display:block;width:100%;height:100%}
+/* the clouds swirl slowly back and forth around the dragon, which stays still on its own layer */
+.eot3-clouds{animation:eot3-swirl 36s ease-in-out infinite alternate;will-change:transform}
+@keyframes eot3-swirl{from{transform:rotate(-10deg)}to{transform:rotate(10deg)}}
 .eot3-cap{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
 .eot3-cap span{font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:var(--bronze)}
 .eot3-cap b{font-weight:600;font-size:.85rem;text-transform:uppercase;letter-spacing:.1em;color:var(--on-cobalt);background:var(--cobalt);padding:12px 26px}
 .eot3:hover .eot3-cap b{opacity:.9}
-@media (prefers-reduced-motion:reduce){.eot3 img{transition:none}.eot3:hover img{transform:none}}
+@media (prefers-reduced-motion:reduce){.eot3-med{transition:none}.eot3:hover .eot3-med{transform:none}.eot3-clouds{animation:none}}
 .eot-cap{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 18px;background:linear-gradient(transparent,rgba(10,18,40,.85));font-size:.8rem;letter-spacing:.06em}
 .eot-cap b{font-weight:600;text-transform:uppercase;letter-spacing:.1em;border-bottom:1px solid #d9b46a;padding-bottom:2px}
 .eot-head{padding-top:28px}
@@ -423,7 +427,7 @@ footer a{color:var(--muted)}
     <div class="ctas"><a class="cta" href="./#recap">See the auction recap</a><a class="cta ghost" href="#auction">Browse the lots</a></div>
   </div>
 <a class="eot3" href="./#register">
-    <img src="img/eot3/medallion-plate.webp" alt="Echoes of Time III emblem" width="960" height="960" decoding="async">
+    <span class="eot3-med"><img class="eot3-clouds" src="img/eot3/medallion-clouds.webp" alt="Echoes of Time III emblem" width="960" height="960" decoding="async"><img class="eot3-dragon" src="img/eot3/medallion-dragon.webp" alt="" width="960" height="960" decoding="async"></span>
     <span class="eot3-cap"><span>Echoes of Time III · March 2027</span><b>Register early</b></span>
   </a>
 </div>
